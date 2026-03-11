@@ -1,0 +1,45 @@
+StackName: 'agentic-scheduling-override-batch'
+TemplateURL: 'https://agentic-artifactory-523140806637-us-east-2.s3.us-east-2.amazonaws.com/cloudformation-templates/agentic-scheduling-override-dev-job-stack.yml'
+Parameters:
+  - ParameterKey: 'APPACCESS'
+    ParameterValue: 'agentic'
+    UsePreviousValue: false
+  - ParameterKey: 'GROUP'
+    ParameterValue: 'shs-agentic'
+    UsePreviousValue: false        
+  - ParameterKey: 'COSTCENTER'
+    ParameterValue: '35027'
+    UsePreviousValue: false
+  - ParameterKey: 'ENVIRONMENT'
+    ParameterValue: 'dev'
+    UsePreviousValue: false
+  - ParameterKey: 'PROJECT'
+    ParameterValue: 'agentic-scheduling-override-batch'
+    UsePreviousValue: false
+  - ParameterKey: 'EcrRepository'
+    ParameterValue: '257676781382.dkr.ecr.us-east-2.amazonaws.com/agentic-scheduling-override-service'
+    UsePreviousValue: false
+  - ParameterKey: 'JobDefImageTag'
+    ParameterValue: 'xyz'
+    UsePreviousValue: false
+  - ParameterKey: 'JobDefinitionName'
+    ParameterValue: 'agentic-scheduling-override-dev'
+    UsePreviousValue: false
+  - ParameterKey: 'JobMemory'
+    ParameterValue: '2048'
+    UsePreviousValue: false
+DisableRollback: false
+TimeoutInMinutes: 20
+Tags:
+  - Key: 'APPACCESS'
+    Value: 'agentic'
+  - Key: 'GROUP'
+    Value: 'shs-agentic'
+  - Key: 'COSTCENTER'
+    Value: '35027'
+  - Key: 'Environment'
+    Value: 'dev'
+  - Key: 'PROJECT'
+    Value: 'agentic-scheduling-override-batch'
+
+EnableTerminationProtection: false

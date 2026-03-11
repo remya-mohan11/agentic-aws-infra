@@ -1,0 +1,21 @@
+StackName: 'agentic-ecr-repo'
+TemplateURL: 'https://agentic-artifactory-257676781382-us-east-2.s3.us-east-2.amazonaws.com/cloudformation-templates/agentic-ecr-repo.yml'
+DisableRollback: false
+TimeoutInMinutes: 20
+Capabilities:
+  - CAPABILITY_NAMED_IAM
+  - CAPABILITY_IAM
+  - CAPABILITY_NAMED_IAM
+Tags:
+  - Key: 'APPACCESS'
+    Value: 'agentic'
+  - Key: 'GROUP'
+    Value: 'shs-agentic'
+  - Key: 'COSTCENTER'
+    Value: '35027'
+  - Key: 'Environment'
+    Value: 'shared'
+  - Key: 'PROJECT'
+    Value: 'common-infrastructure'
+
+EnableTerminationProtection: true

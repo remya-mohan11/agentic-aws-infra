@@ -1,0 +1,51 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  Creates the ECR repositories owned by SOM Team
+Resources:
+  AgenticSchedulingOverrideService:
+    Type: 'AWS::ECR::Repository'
+    Properties:
+      RepositoryName: 'agentic-scheduling-override-service'
+      ImageScanningConfiguration:
+        ScanOnPush: 'true'
+      RepositoryPolicyText:
+        Version: "2012-10-17"
+        Statement: 
+          -
+            Sid: CrossAccountAccess
+            Effect: Allow
+            Principal: 
+              AWS:
+                - arn:aws:iam::523140806637:root
+                - arn:aws:iam::727514741929:root
+            Action:
+              - "ecr:BatchCheckLayerAvailability"
+              - "ecr:BatchGetImage"
+              - "ecr:DescribeImages"
+              - "ecr:DescribeRepositories"
+              - "ecr:DescribeImageScanFindings"
+              - "ecr:GetLifecyclePolicy"
+              - "ecr:GetLifecyclePolicyPreview"
+              - "ecr:GetRepositoryPolicy"
+              - "ecr:GetDownloadUrlForLayer"
+              - "ecr:ListImages"
+              - "ecr:ListTagsForResource"
+          -
+            Sid: CrossAccountWriteAccess
+            Effect: Allow
+            Principal: 
+              AWS:
+                - arn:aws:iam::523140806637:role/hssom-SR-CodeBuild     
+                - arn:aws:iam::523140806637:role/hsarch-SR-Lambda-CICD
+                - arn:aws:iam::523140806637:role/build-infra/hssom-build-infra
+                - arn:aws:iam::727514741929:role/hssom-SR-CodeBuild
+                - arn:aws:iam::727514741929:role/hsarch-SR-Lambda-CICD
+                - arn:aws:iam::727514741929:role/build-infra/hssom-build-infra
+            Action:
+              - "ecr:CompleteLayerUpload"
+              - "ecr:InitiateLayerUpload"
+              - "ecr:PutImage"
+              - "ecr:UploadLayerPart"
+      Tags:
+        - Key: PROJECT
+          Value: "AgenticSchedulingOverrideService"

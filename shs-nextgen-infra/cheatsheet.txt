@@ -1,0 +1,9 @@
+aws s3 sync . s3://agentic-artifactory-257676781382-us-east-2/cloudformation-templates/ --storage-class STANDARD_IA
+
+aws s3 cp <filename> s3://agentic-artifactory-257676781382-us-east-2/cloudformation-templates/ --storage-class STANDARD_IA
+
+aws s3 cp agentic-ecr-repo.yml s3://agentic-artifactory-257676781382-us-east-2/cloudformation-templates/ --storage-class STANDARD_IA
+aws s3 cp agentic-ecr-repo-create-cli-input.yml s3://agentic-artifactory-257676781382-us-east-2/cloudformation-templates/ --storage-class STANDARD_IA
+aws s3 cp agentic-ecr-repo-update-cli-input.yml s3://agentic-artifactory-257676781382-us-east-2/cloudformation-templates/ --storage-class STANDARD_IA
+aws cloudformation create-stack --stack-name agentic-ecr-repo --cli-input-yaml file://agentic-ecr-repo-create-cli-input.yml
+aws cloudformation update-stack --stack-name agentic-ecr-repo --cli-input-yaml file://agentic-ecr-repo-update-cli-input.yml

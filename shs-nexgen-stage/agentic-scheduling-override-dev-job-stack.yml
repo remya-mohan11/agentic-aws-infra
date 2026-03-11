@@ -1,0 +1,125 @@
+---
+AWSTemplateFormatVersion: 2010-09-09
+
+Description: >-
+  Template v1.0 : This template is to spin up resources needed for Batch jobs
+
+Metadata:
+  AWS::CloudFormation::Interface:
+    ParameterGroups:
+      - Label:
+          default: BATCH
+        Parameters:
+          - JobDefinitionName
+          - JobImage
+          - JavaOps
+          - JobMemory
+          - JobvCPU
+          - JobTimeout
+      - Label:
+          default: ECR
+        Parameters:
+          - JobDefImageTag
+          - EcrRepository
+          - ECRBaseImageOwner
+          - ECRAWSRegion
+Parameters:
+  GROUP:
+    Description: "GROUP of the application"
+    Type: "String"
+
+  APPACCESS:
+    Description: "Environment of the application"
+    Type: "String"
+  
+  COSTCENTER:
+    Description: "COSTCENTER Tag assigned to your project"
+    Type: "String"
+    
+  PROJECT:
+    Description: "Value of PROJECT Tag"
+    Type: "String"
+    
+  ENVIRONMENT:
+    Description: "Value of PROJECT Tag"
+    Type: "String"
+
+  ECRAWSRegion:
+    Description: "ECR Repository Name"
+    Type: "String"
+    Default: us-east-2
+
+  ECRBaseImageOwner:
+    Description: "ECR Repository Name"
+    Type: "String"
+    Default: 257676781382
+
+  EcrRepository:
+    Description: "ECR Repository Name"
+    Type: "String"
+
+  JobDefImageTag:
+    Description: "ECR Repository Name"
+    AllowedPattern: .+
+    Type: "String"
+  
+  JobDefinitionName:
+    Description: "Batch job definition name"
+    AllowedPattern: .+
+    Type: "String"
+  
+  JavaOps:
+    Description: "Heap memory for java process"
+    Type: "String"
+    AllowedPattern: .+
+    Default: '-Xmx256M'
+
+  JobMemory:
+    Description: "Batch job memory requirement"
+    Type: "String"
+    AllowedPattern: .+
+    
+  JobvCPU:
+    Description: "Batch job vCPU requirement(min 1vCPU)"
+    Type: Number
+    Default: 1
+  
+  JobTimeout:
+    Description: "Docker container runtime for job to be successful(in seconds)"
+    Type: Number
+    Default: 600
+    
+Resources:
+  AgenticSchedulingOverrideJobdev:
+    Type: "AWS::Batch::JobDefinition"
+    Properties:
+      Type: Container
+      JobDefinitionName: !Ref JobDefinitionName
+      ContainerProperties:
+        Image: !Join ['', [!Sub '${ECRBaseImageOwner}','.dkr.ecr.', !Ref 'AWS::Region', '.amazonaws.com/',!Ref EcrRepository,':', !Ref JobDefImageTag ] ]
+        Command: []
+        Environment: 
+        - Name: TZ
+          Value: America/New_York
+        - Name: JAVA_OPS
+          Value: !Ref JavaOps
+        JobRoleArn: "arn:aws:iam::523140806637:role/agentic-SR-ECSTasks"
+        MountPoints: []
+        Volumes: []
+        ResourceRequirements:
+        - Type: MEMORY
+          Value: !Ref JobMemory
+        - Type: VCPU
+          Value: !Ref JobvCPU
+      Timeout:
+        AttemptDurationSeconds: !Ref JobTimeout
+      PropagateTags: true
+      Tags:
+        APPACCESS: !Ref APPACCESS
+        GROUP: !Ref GROUP
+        COSTCENTER: !Ref COSTCENTER
+        PROJECT: !Ref PROJECT
+Outputs:
+  SavedPhoneProposalsJobArn:
+    Description: job definition arn
+    Value: !Ref AgenticSchedulingOverrideJobdev
